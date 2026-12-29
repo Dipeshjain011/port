@@ -1,0 +1,22 @@
+#doors{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,230px));justify-content:center;gap:clamp(14px,4vw,60px)}
+.door{height:420px;position:relative;perspective:900px;border-radius:120px 120px 0 0;transition:opacity .4s,filter .4s;
+  background:radial-gradient(circle at 50% 60%,#2a2418,#030303 70%);box-shadow:0 0 0 8px #23262b}
+.leaf{position:absolute;inset:0;border-radius:inherit;background:var(--c);transform-origin:left;transition:transform .7s ease}
+.leaf b{position:absolute;left:12%;right:12%;top:32%;padding:8px 2px;background:#d9b36c;color:#111;text-align:center}
+.leaf::after{content:"";position:absolute;right:20px;top:58%;width:34px;height:10px;border-radius:5px;background:#d9b36c}
+.door:enabled:hover .leaf,.door:focus-visible .leaf{transform:rotateY(-20deg)}
+.door.open:enabled .leaf{transform:rotateY(-62deg)}
+.door.off{opacity:.15;filter:grayscale(1);cursor:default}
+
+.panel{position:absolute;top:0;height:420px;overflow:auto;z-index:2;background:var(--card);
+  border-top:6px solid var(--c);border-radius:18px;padding:24px 28px;box-shadow:0 20px 50px #0008}
+.panel .btn{float:right;padding:6px 16px}
+.panel h3{font-size:1.8rem}
+.panel article{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.panel a{display:inline-block;margin-top:8px;text-decoration:underline}
+
+@media(max-width:800px){
+  #doors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .door{height:260px}
+  .panel{position:static;grid-column:1/-1;height:auto;max-height:70vh}
+}
