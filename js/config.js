@@ -44,11 +44,39 @@ const CONFIG = {
     "IDE Bootcamp (Education Minister Initiative): innovation, design thinking and entrepreneurship"
   ],
   roles: ["Full Stack Developer", "React.js Developer", "UI/UX Designer"],
-  doors: [
-    { name: "Frontend", color: "#2f4f8f", skills: "React.js, HTML5, CSS3, Tailwind CSS, Responsive Web Design" },
-    { name: "Backend", color: "#5b5470", skills: "Node.js, Express.js, REST APIs, MySQL, Database Design" },
-    { name: "Mobile", color: "#4f7054", skills: "Mobile app development, Kotlin (VedAmrit project)" },
-    { name: "UI / UX", color: "#9c512d", skills: "UI/UX Design, wireframes, user-centric workflows" }
+    doors: [
+    { name: "Frontend", color: "#2f4f8f", skills: "React.js, HTML5, CSS3, Tailwind CSS, Responsive Web Design",
+      details: [
+        { name: "React.js", info: "Builds the user interface from reusable components and updates the screen when data changes. Used in Sehat Sarthi." },
+        { name: "HTML5", info: "Gives each page its structure: headings, forms, navigation and content." },
+        { name: "CSS3", info: "Controls layout, colours, spacing and animations." },
+        { name: "Tailwind CSS", info: "Utility classes for styling pages quickly and consistently." },
+        { name: "Responsive Web Design", info: "Makes pages adjust to phones, tablets and computers." }
+      ] },
+    { name: "Backend", color: "#5b5470", skills: "Node.js, Express.js, PHP, Python, Django REST, FastAPI, MySQL, PostgreSQL",
+      details: [
+        { name: "Node.js", info: "Runs JavaScript on the server to handle requests and application logic." },
+        { name: "Express.js", info: "A lightweight Node.js framework for creating routes and APIs." },
+        { name: "PHP", info: "Server-side language for processing data and connecting to the database. Used in Sehat Sarthi." },
+        { name: "Python and Django REST Framework", info: "Used to build APIs and backend logic. Used in VedAmrit." },
+        { name: "FastAPI", info: "A fast Python framework for building APIs. Used in VedOCR." },
+        { name: "REST APIs", info: "Let the frontend or app exchange data with the server. Used in Sehat Sarthi." },
+        { name: "MySQL", info: "Relational database for storing application data. Used in Sehat Sarthi." },
+        { name: "PostgreSQL", info: "Relational database used to store patient data in VedAmrit." },
+        { name: "Database Design", info: "Planning tables and relationships so data stays organised and consistent." }
+      ] },
+    { name: "App Development", color: "#4f7054", skills: "Mobile app development, Kotlin",
+      details: [
+        { name: "Kotlin", info: "Modern language for building Android apps. Part of the VedAmrit tech stack." },
+        { name: "REST API Integration", info: "Connects an app to the server so it can send and receive data." },
+        { name: "Mobile-friendly UI", info: "Screens designed to be clear and easy to use on phones." }
+      ] },
+    { name: "UI / UX", color: "#9c512d", skills: "UI/UX Design, Responsive Web Design",
+      details: [
+        { name: "UI Design", info: "Planning layouts, colours and typography so screens are clear and consistent." },
+        { name: "UX Design", info: "Designed user-centric workflows and wireframes for Sehat Sarthi, for low-connectivity areas." },
+        { name: "Responsive Web Design", info: "Makes pages adjust to phones, tablets and computers." }
+      ] }
   ],
   journey: [
     { year: 2026, title: "Hackathons", text: "Smart Horizon Hackathon 2026 national semi-finalist" },

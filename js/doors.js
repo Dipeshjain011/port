@@ -1,8 +1,8 @@
 // Doors: click opens one door, shows its content beside it and disables the others
-const ROOMS = {            // which projects are behind each door
+const ROOMS = {            // projects to show if a door has no "details" in config.js
   "Frontend": ["Sehat Sarthi"],
   "Backend":  ["Sehat Sarthi", "VedAmrit"],
-  "Mobile":   ["VedAmrit"],
+  "App Development": ["VedAmrit"],
   "UI / UX":  ["Sehat Sarthi"]
 };
 
@@ -35,15 +35,15 @@ function openDoor(door, d) {
   add(panel, "button", "✕ Close", "btn").onclick = closeDoor;
   add(panel, "h3", d.name);
   add(panel, "p", d.skills, "dim");
-  CONFIG.projects
-    .filter(p => ROOMS[d.name]?.some(n => p.name.startsWith(n)))
-    .forEach(p => {
-      const item = add(panel, "article");
-      add(item, "h4", p.name);
-      if (p.tech) add(item, "small", p.tech, "dim");
-      if (p.info) add(item, "p", p.info);
-      if (p.link) add(item, "a", "View on GitHub").href = p.link;
-    });
+  const items = d.details ||
+    CONFIG.projects.filter(p => ROOMS[d.name]?.some(n => p.name.startsWith(n)));
+  items.forEach(p => {
+    const item = add(panel, "article");
+    add(item, "h4", p.name);
+    if (p.tech) add(item, "small", p.tech, "dim");
+    if (p.info) add(item, "p", p.info);
+    if (p.link) add(item, "a", "View on GitHub").href = p.link;
+  });
   panel.hidden = false;
   panel.scrollTop = 0;
   place();
